@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+import LeftPane from '../components/LeftPane';
+import BoardIsland from '../components/BoardIsland';
+import RightPaneIsland from '../components/RightPaneIsland';
+---
+
+<Layout title="StoryStudio Board">
+  <div class="grid grid-cols-[280px_1fr_360px] flex-1 overflow-hidden">
+    <aside class="flex flex-col overflow-hidden border-r border-slate-700 bg-slate-900/50">
+      <LeftPane client:load />
+    </aside>
+    <section class="overflow-auto border-r border-slate-700 bg-slate-900/30">
+      <BoardIsland client:load />
+    </section>
+    <aside class="flex flex-col overflow-hidden bg-slate-900/50">
+      <RightPaneIsland client:load />
+    </aside>
+  </div>
+</Layout>
